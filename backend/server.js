@@ -1,6 +1,7 @@
 
 const express =require('express');
 const sequelize=require('./config/db');
+const {User,Swipe,Match}=require('./models/Association');
 const cors=require('cors');
 require('dotenv').config();
 const app=express();
@@ -19,6 +20,8 @@ const startServer=async ()=>{
     await sequelize.authenticate();
 
     console.log("mysql connected");
+    await sequelize.sync();
+    console.log("all models has been synced");
     app.listen(PORT,()=>{
       console.log(`server is running on ${PORT}`);
     })

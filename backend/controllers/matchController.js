@@ -4,8 +4,7 @@ const { Op } = require("sequelize");
 const getMatches = async (req, res) => {
   console.log("getMatches controller called");
 
-  const currentUserId = 1;
-
+const currentUserId = Number(req.params.userId);
   try {
     // 1. Find all matches of current user
     const matches = await Match.findAll({

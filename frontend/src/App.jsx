@@ -5,6 +5,7 @@ import "./swipe.css";
 const ANIMATION_TIME = 400;
 
 function App() {
+    const currentUserId = 6;
   const [profiles, setProfiles] = useState([]);
   const [isSwiping, setIsSwiping] = useState(false); 
   const [swipeDirection, setSwipeDirection] = useState(""); 
@@ -24,7 +25,7 @@ function App() {
     setMatchMessage("");
 
     try {
-      const response = await fetch("http://localhost:8000/swipe", {
+      const response = await fetch(`http://localhost:8000/swipe/${currentUserId}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -64,7 +65,7 @@ function App() {
   useEffect(() => {
     const fetchProfiles = async () => {
       try {
-        const response = await fetch("http://localhost:8000/feed");
+        const response = await fetch(`http://localhost:8000/feed/${currentUserId}`);
         const data = await response.json();
 
         setProfiles(data.profiles);
@@ -160,7 +161,7 @@ function App() {
         </div>
       )}
 
-      <Matches />
+     <Matches currentUserId={currentUserId} />
     </div>
   );
 }

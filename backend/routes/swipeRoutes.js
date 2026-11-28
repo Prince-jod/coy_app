@@ -3,6 +3,6 @@ const router = express.Router();
 
 const { postSwipe } = require("../controllers/swipeController");
 
-router.post("/", postSwipe);
+router.post("/:userId", postSwipe);
 
 module.exports = router;

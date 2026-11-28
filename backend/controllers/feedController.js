@@ -3,8 +3,7 @@ const { User, Swipe } = require("../models/Association");
 
 const getFeed = async (req, res) => {
     try {
-        const currentUserId = 1;
-
+const currentUserId = Number(req.params.userId);
         const swipedUsers = await Swipe.findAll({
             where: {
                 from_user_id: currentUserId

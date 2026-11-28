@@ -3,6 +3,6 @@ const router = express.Router();
 
 const { getMatches } = require("../controllers/matchController");
 
-router.get("/", getMatches);
+router.get("/:userId", getMatches);
 
 module.exports = router;

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 
-function Matches() {
+function Matches({ currentUserId }) {
   const [matches, setMatches] = useState([]);
 
   useEffect(() => {
     const fetchMatches = async () => {
       try {
-        const response = await fetch("http://localhost:8000/matches");
+        const response = await fetch(`http://localhost:8000/matches/${currentUserId}`);
         const data = await response.json();
 
         setMatches(data.matches);
@@ -16,7 +16,7 @@ function Matches() {
     };
 
     fetchMatches();
-  }, []);
+  }, [currentUserId]);
 
   return (
     <section>

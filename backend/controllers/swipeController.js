@@ -6,8 +6,7 @@ const postSwipe = async (req, res) => {
   const transaction = await sequelize.transaction();
 
   try {
-    const currentUserId = 1;
-
+const currentUserId = Number(req.params.userId);
     const { to_user_id, action } = req.body;
     const toUserId = Number(to_user_id);
 

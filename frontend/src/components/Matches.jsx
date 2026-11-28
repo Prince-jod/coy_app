@@ -1,43 +1,55 @@
 import { useEffect, useState } from "react";
+import { getMatches } from "../api";
+import Avatar from "./Avatar";
 
-function Matches({ currentUserId }) {
+// List of mutual matches
+function Matches() {
   const [matches, setMatches] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
-    const fetchMatches = async () => {
+    const loadMatches = async () => {
       try {
-        const response = await fetch(`http://localhost:8000/matches/${currentUserId}`);
-        const data = await response.json();
-
-        setMatches(data.matches);
+        const list = await getMatches();
+        setMatches(list);
       } catch (error) {
-        console.error("Error fetching matches:", error);
+        setErrorMessage(error.message);
       }
+
+      setIsLoading(false);
     };
 
-    fetchMatches();
-  }, [currentUserId]);
+    loadMatches();
+  }, []);
+
+  if (isLoading) {
+    return <p className="status-text">Loading matches...</p>;
+  }
+
+  if (errorMessage) {
+    return <p className="error-message">{errorMessage}</p>;
+  }
+
+  if (matches.length === 0) {
+    return (
+      <div className="empty-card">
+        <div className="empty-emoji">💌</div>
+        <h2 className="empty-title">No matches yet</h2>
+        <p className="empty-text">
+          A match happens only when you both like each other. Keep swiping!
+        </p>
+      </div>
+    );
+  }
 
   return (
     <section>
-      <h2 className="section-title">Your matches</h2>
-
-      {matches.length === 0 && (
-        <p className="empty-matches">No matches yet. Keep swiping!</p>
-      )}
+      <h2 className="section-title">Your matches ({matches.length})</h2>
 
       {matches.map((user) => (
         <div key={user.id} className="match-row">
-          <div className={`match-avatar color-${user.id % 5}`}>
-            {user.name[0]}
-            {user.photo && (
-              <img
-                src={user.photo}
-                alt={user.name}
-                onError={(event) => (event.target.style.display = "none")}
-              />
-            )}
-          </div>
+          <Avatar profile={user} size="small" />
 
           <div>
             <h3 className="match-name">{user.name}</h3>

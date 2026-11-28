@@ -1,11 +1,28 @@
+/* ---------- Page area (space for the bottom tab bar) ---------- */
+.app-content {
+  padding-bottom: 96px;
+}
+
+.home-tab {
+  min-height: 60vh; /* Home tab is blank */
+}
+
+.status-text {
+  width: 100%;
+  padding: 40px 0;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+}
+
 /* ---------- Header ---------- */
 .app-header {
   text-align: center;
-  padding: 24px 0 16px;
+  padding: 16px 0 8px;
 }
 
 .logo {
-  font-size: 44px;
+  font-size: 40px;
   font-weight: 900;
   letter-spacing: -2px;
   background: linear-gradient(90deg, var(--pink), var(--orange), var(--violet));
@@ -14,9 +31,31 @@
   color: transparent;
 }
 
-.tagline {
+/* ---------- Swipe / Matches switch ---------- */
+.view-switch {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 12px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.switch-button {
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
   color: var(--muted);
   font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.switch-active {
+  background: linear-gradient(90deg, var(--violet), var(--pink));
+  color: #ffffff;
 }
 
 /* ---------- Card area ---------- */
@@ -24,40 +63,63 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  min-height: 440px;
+  min-height: 460px;
   padding: 8px 0 20px;
 }
 
 .swipe-card {
+  position: relative;
   width: 100%;
   background: var(--card);
   border-radius: 28px;
   overflow: hidden;
   box-shadow: 0 18px 40px rgba(124, 92, 255, 0.22);
 
-  /* Only transform, opacity and shadow are animated, so it stays smooth on phones */
-  transition: transform 0.4s ease, opacity 0.4s ease, box-shadow 0.4s ease;
+  /* The movement (transform + transition) is set from React while dragging */
+  touch-action: pan-y; /* page can still scroll up/down, left/right is our swipe */
+  user-select: none;
+  cursor: grab;
   will-change: transform, opacity;
 }
 
-/* Like: card moves out to the RIGHT with a green glow */
-.swipe-right {
-  transform: translateX(120vw) rotate(15deg);
-  opacity: 0;
-  box-shadow: 0 0 0 5px var(--teal), 0 18px 40px rgba(18, 184, 160, 0.4);
+.swipe-card:active {
+  cursor: grabbing;
 }
 
-/* Pass: card moves out to the LEFT with a red glow */
-.swipe-left {
-  transform: translateX(-120vw) rotate(-15deg);
+/* ---------- LIKE / NOPE labels ---------- */
+.stamp {
+  position: absolute;
+  top: 24px;
+  padding: 4px 14px;
+  border: 4px solid;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 2px;
   opacity: 0;
-  box-shadow: 0 0 0 5px #ff5a5f, 0 18px 40px rgba(255, 90, 95, 0.4);
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.stamp-like {
+  left: 20px;
+  color: var(--teal);
+  border-color: var(--teal);
+  transform: rotate(-12deg);
+}
+
+.stamp-pass {
+  right: 20px;
+  color: #ff5a5f;
+  border-color: #ff5a5f;
+  transform: rotate(12deg);
 }
 
 /* ---------- Top part of the card (photo or color) ---------- */
 .card-top {
   position: relative;
-  height: 240px;
+  height: 250px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -71,6 +133,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  background: #f3eefe; /* hides the letter if the picture is see-through */
 }
 
 .card-initial {
@@ -140,7 +203,7 @@
 .chip:nth-child(4n + 3) { background: #d3f5ec; color: #0b8a76; }
 .chip:nth-child(4n + 4) { background: #ffeccc; color: #b0620c; }
 
-/* ---------- Empty state ---------- */
+/* ---------- Empty / error card ---------- */
 .empty-card {
   width: 100%;
   padding: 48px 24px;
@@ -165,6 +228,19 @@
 .empty-text {
   margin-top: 6px;
   color: var(--muted);
+  line-height: 1.5;
+}
+
+.retry-button {
+  margin-top: 18px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--violet), var(--pink));
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
 }
 
 /* ---------- Pass and Like buttons ---------- */
@@ -172,7 +248,7 @@
   display: flex;
   justify-content: center;
   gap: 28px;
-  margin: 8px 0 36px;
+  margin: 4px 0 16px;
 }
 
 .circle-button {
@@ -215,30 +291,50 @@
   color: #ffffff;
 }
 
-/* ---------- Messages ---------- */
-.match-message,
+/* ---------- Error message ---------- */
 .error-message {
   margin: 0 auto 12px;
   padding: 12px 18px;
   border-radius: 16px;
   text-align: center;
   font-weight: 700;
-}
-
-.match-message {
-  color: #ffffff;
-  background: linear-gradient(90deg, var(--violet), var(--pink));
-  animation: pop 0.35s ease;
-}
-
-.error-message {
   color: #b3261e;
   background: #ffe1df;
 }
 
-@keyframes pop {
-  from { transform: scale(0.85); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+/* ---------- Avatar (round picture) ---------- */
+.avatar {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #f3eefe;
+}
+
+.avatar-small {
+  width: 56px;
+  height: 56px;
+  font-size: 22px;
+}
+
+.avatar-large {
+  width: 150px;
+  height: 150px;
+  font-size: 60px;
+  border: 5px solid #ffffff;
 }
 
 /* ---------- Matches list ---------- */
@@ -260,29 +356,6 @@
   text-align: left;
 }
 
-.match-avatar {
-  position: relative;
-  flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  font-size: 22px;
-  font-weight: 800;
-  overflow: hidden;
-}
-
-.match-avatar img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .match-name {
   font-size: 17px;
   font-weight: 800;
@@ -293,14 +366,122 @@
   font-size: 14px;
 }
 
-.empty-matches {
-  color: var(--muted);
+/* ---------- "It's a match!" screen ---------- */
+.match-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(160deg, #7c5cff, #ff4f8b);
+  animation: fade-in 0.25s ease;
 }
 
-/* Users who prefer less motion get a simple fade (no sliding) */
-@media (prefers-reduced-motion: reduce) {
-  .swipe-right,
-  .swipe-left {
-    transform: none;
-  }
+.match-popup-box {
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  color: #ffffff;
+  animation: pop 0.35s ease;
+}
+
+.match-title {
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.match-subtitle {
+  margin-top: 6px;
+  font-size: 17px;
+  opacity: 0.95;
+}
+
+.match-popup-photo {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 28px 0 32px;
+}
+
+.match-heart {
+  position: absolute;
+  bottom: -10px;
+  left: calc(50% + 30px);
+  font-size: 44px;
+}
+
+.popup-button {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 15px 0;
+  border: none;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.popup-main {
+  background: #ffffff;
+  color: var(--pink);
+}
+
+.popup-second {
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+@keyframes pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- Bottom tab bar ---------- */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  width: 100%;
+  max-width: 440px;
+  box-sizing: border-box;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -8px 24px rgba(124, 92, 255, 0.15);
+}
+
+.tab-button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-icon {
+  font-size: 24px;
+}
+
+.tab-active {
+  color: var(--violet);
 }

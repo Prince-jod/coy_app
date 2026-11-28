@@ -1,9 +1,8 @@
-const express=require('express');
+const express = require("express");
+const router = express.Router();
 
-const router =express.Router();
+const { getFeed } = require("../controllers/feedController");
 
-const {getFeed}=require('../controllers/feedController');
+router.get("/", getFeed);
 
-router.get('/:userId',getFeed);
-
-module.exports=router;
+module.exports = router;

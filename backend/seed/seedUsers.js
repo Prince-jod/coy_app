@@ -2,9 +2,10 @@
 const { User, Swipe, Match } = require("../models/Association");
 const sequelize = require("../config/db");
 
-// Generate a different avatar for each user
+// Generate a different avatar for each user (placeholder image, needs internet)
+// backgroundColor makes the picture solid so it looks good on the card
 const getPhoto = (name) => {
-  return `https://api.dicebear.com/9.x/adventurer/svg?seed=${name}`;
+  return `https://api.dicebear.com/9.x/adventurer/svg?seed=${encodeURIComponent(name)}&backgroundColor=ffd5dc,c0aede,b6e3f4,d1d4f9,ffdfbf`;
 };
 
 // User data
@@ -107,6 +108,7 @@ const seedUsers = async () => {
     }
 
     console.log("Users added successfully!");
+    console.log("Logged-in user id:", currentUser.id, "(if it is not 1, set CURRENT_USER_ID in .env)");
     console.log("Total users:", createdUsers.length);
     console.log("Profiles who already liked you:", likesCount);
 

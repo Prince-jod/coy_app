@@ -2,6 +2,8 @@
 const express =require('express');
 const sequelize=require('./config/db');
 const {User,Swipe,Match}=require('./models/Association');
+const feedRoutes=require('./routes/feedRoutes');
+const swipeRoutes=require('./routes/swipeRoutes');
 const cors=require('cors');
 require('dotenv').config();
 const app=express();
@@ -13,6 +15,8 @@ app.use(express.json());
 app.get('/',(req,res)=>{
   res.send('coy backend is running');
 })
+app.use('/feed',feedRoutes);
+app.use('/swipe',swipeRoutes);
 const PORT=process.env.PORT || 7000;
 
 const startServer=async ()=>{

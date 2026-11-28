@@ -4,6 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "seed": "node seed/seedUsers.js",
+    "seed:reset": "node seed/seedUsers.js --reset",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

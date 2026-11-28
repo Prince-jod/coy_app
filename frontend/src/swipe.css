@@ -1,0 +1,306 @@
+/* ---------- Header ---------- */
+.app-header {
+  text-align: center;
+  padding: 24px 0 16px;
+}
+
+.logo {
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  background: linear-gradient(90deg, var(--pink), var(--orange), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---------- Card area ---------- */
+.card-area {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 440px;
+  padding: 8px 0 20px;
+}
+
+.swipe-card {
+  width: 100%;
+  background: var(--card);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(124, 92, 255, 0.22);
+
+  /* Only transform, opacity and shadow are animated, so it stays smooth on phones */
+  transition: transform 0.4s ease, opacity 0.4s ease, box-shadow 0.4s ease;
+  will-change: transform, opacity;
+}
+
+/* Like: card moves out to the RIGHT with a green glow */
+.swipe-right {
+  transform: translateX(120vw) rotate(15deg);
+  opacity: 0;
+  box-shadow: 0 0 0 5px var(--teal), 0 18px 40px rgba(18, 184, 160, 0.4);
+}
+
+/* Pass: card moves out to the LEFT with a red glow */
+.swipe-left {
+  transform: translateX(-120vw) rotate(-15deg);
+  opacity: 0;
+  box-shadow: 0 0 0 5px #ff5a5f, 0 18px 40px rgba(255, 90, 95, 0.4);
+}
+
+/* ---------- Top part of the card (photo or color) ---------- */
+.card-top {
+  position: relative;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Photo sits on top of the colored background and the letter */
+.card-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.card-initial {
+  font-size: 110px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.age-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* 5 gradients. The profile id decides which one is used. */
+.color-0 { background: linear-gradient(135deg, #ff4f8b, #ff8a4c); }
+.color-1 { background: linear-gradient(135deg, #7c5cff, #4fa3ff); }
+.color-2 { background: linear-gradient(135deg, #12b8a0, #7be495); }
+.color-3 { background: linear-gradient(135deg, #ff8a4c, #ffc94d); }
+.color-4 { background: linear-gradient(135deg, #c850c0, #7c5cff); }
+
+/* ---------- Bottom part of the card ---------- */
+.card-body {
+  padding: 18px 22px 24px;
+  text-align: left;
+}
+
+.card-name {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.card-city {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.card-bio {
+  margin-top: 12px;
+  line-height: 1.5;
+  font-size: 16px;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chip:nth-child(4n + 1) { background: #ffe0ec; color: #d6246e; }
+.chip:nth-child(4n + 2) { background: #e6e0ff; color: #5a3fd6; }
+.chip:nth-child(4n + 3) { background: #d3f5ec; color: #0b8a76; }
+.chip:nth-child(4n + 4) { background: #ffeccc; color: #b0620c; }
+
+/* ---------- Empty state ---------- */
+.empty-card {
+  width: 100%;
+  padding: 48px 24px;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: 0 18px 40px rgba(124, 92, 255, 0.15);
+  text-align: center;
+  box-sizing: border-box;
+  align-self: flex-start;
+}
+
+.empty-emoji {
+  font-size: 56px;
+}
+
+.empty-title {
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.empty-text {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+/* ---------- Pass and Like buttons ---------- */
+.swipe-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin: 8px 0 36px;
+}
+
+.circle-button {
+  width: 68px;
+  height: 68px;
+  border: none;
+  border-radius: 50%;
+  font-size: 30px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(42, 26, 74, 0.18);
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.circle-button:hover:not(:disabled) {
+  transform: scale(1.1);
+}
+
+.circle-button:active:not(:disabled) {
+  transform: scale(0.93);
+}
+
+.circle-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.circle-button:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+}
+
+.pass-button {
+  background: #ffffff;
+  color: #ff5a5f;
+}
+
+.like-button {
+  background: linear-gradient(135deg, var(--pink), var(--orange));
+  color: #ffffff;
+}
+
+/* ---------- Messages ---------- */
+.match-message,
+.error-message {
+  margin: 0 auto 12px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.match-message {
+  color: #ffffff;
+  background: linear-gradient(90deg, var(--violet), var(--pink));
+  animation: pop 0.35s ease;
+}
+
+.error-message {
+  color: #b3261e;
+  background: #ffe1df;
+}
+
+@keyframes pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- Matches list ---------- */
+.section-title {
+  margin-bottom: 14px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.match-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 8px 20px rgba(124, 92, 255, 0.12);
+  text-align: left;
+}
+
+.match-avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  overflow: hidden;
+}
+
+.match-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.match-name {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.match-info {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.empty-matches {
+  color: var(--muted);
+}
+
+/* Users who prefer less motion get a simple fade (no sliding) */
+@media (prefers-reduced-motion: reduce) {
+  .swipe-right,
+  .swipe-left {
+    transform: none;
+  }
+}

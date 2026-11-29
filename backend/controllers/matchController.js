@@ -4,7 +4,7 @@ const currentUserId = require("../config/currentUser");
 const profileFields = require("../config/profileFields");
 
 // GET /matches
-// Returns the profiles that matched with the logged-in user (newest first).
+// it return all the matching profile for whatever login user we are using fetched from env file
 const getMatches = async (req, res) => {
   try {
     // 1. Find all matches of the logged-in user
@@ -18,18 +18,18 @@ const getMatches = async (req, res) => {
       order: [["created_at", "DESC"]]
     });
 
-    // 2. Get the id of the OTHER person in each match
+    //  Get the id of the OTHER person in each match
     const otherUserIds = matches.map((match) =>
       match.user_one_id === currentUserId ? match.user_two_id : match.user_one_id
     );
 
-    // 3. Get their profiles
+    //  Get their profiles
     const users = await User.findAll({
       where: { id: { [Op.in]: otherUserIds } },
       attributes: profileFields
     });
 
-    // 4. Keep the newest match first
+    //  Keep the newest 
     const matchedUsers = otherUserIds
       .map((id) => users.find((user) => user.id === id))
       .filter((user) => user !== undefined);
